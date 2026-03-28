@@ -1,0 +1,160 @@
+<% layout("layouts/boilerplate") %>
+<style>
+  /* ===== Scoped styles only for Class 11 Page ===== */
+  .class11-page {
+    font-family: "Poppins", sans-serif;
+    background: #f5f7fa;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+ .class11-page .main-heading {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 80px 0; /* adds top margin from navbar */
+  text-align: center;
+  background: linear-gradient(90deg, #007bff, #ff4081, #00b4d8, #ff9800);
+  background-size: 400%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: gradientMove 6s ease-in-out infinite alternate;
+}
+
+/* Gradient animation */
+@keyframes gradientMove {
+  0% { background-position: 0%; }
+  100% { background-position: 100%; }
+}
+  /* ===== Box Container ===== */
+  .class11-page .containerforclass11 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    max-width: 1000px;
+    width: 100%;
+  }
+
+  /* ===== Boxes ===== */
+  .class11-page .box {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 25px;
+    text-align: center;
+    transition: all 0.4s ease;
+    position: relative;
+    cursor: pointer;
+  }
+
+  /* Hover animation */
+  .class11-page .box:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(0, 123, 255, 0.3);
+    animation: pulseGlow 1s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulseGlow {
+    from { box-shadow: 0 0 20px rgba(0, 123, 255, 0.25); }
+    to { box-shadow: 0 0 30px rgba(0, 123, 255, 0.45); }
+  }
+
+  .class11-page .icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+  }
+
+  .class11-page .physics .icon { color: #007bff; }
+  .class11-page .english .icon { color: #ff9800; }
+
+  .class11-page h2 {
+    margin: 10px 0;
+    font-size: 1.4rem;
+    color: #333;
+  }
+
+  .class11-page p {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 12px;
+  }
+
+  .class11-page ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 15px;
+  }
+
+  .class11-page ul li {
+    font-size: 0.9rem;
+    margin: 6px 0;
+    color: #555;
+  }
+
+  .class11-page .btn {
+    display: inline-block;
+    background: linear-gradient(90deg, #007bff, #00b4d8);
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 25px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+
+  .class11-page .btn:hover {
+    background: linear-gradient(90deg, #00b4d8, #007bff);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+  }
+
+  @media (max-width: 500px) {
+    .class11-page { padding: 20px 10px; }
+    .class11-page .main-heading { font-size: 1.8rem; margin-bottom: 25px; }
+    .class11-page h2 { font-size: 1.2rem; }
+    .class11-page .btn { padding: 8px 18px; font-size: 0.9rem; }
+  }
+</style>
+</head>
+
+<body>
+  <%- include('layouts/navbar') %>
+
+  <div class="class11-page">
+    <!-- Animated Gradient Heading -->
+    <h1 class="main-heading">Class 12 — Sindh Board</h1>
+
+    <div class="containerforclass11">
+      <!-- Physics Box -->
+      <div class="box physics" id="physics-box" onclick="window.location.href='/12/physics12'">
+        <div class="icon">⚛️</div>
+        <h2>Class 12 Physics</h2>
+        <p>Explore the fundamental laws of nature with clear explanations and visuals.</p>
+        <ul>
+          <li>📘 Notes for all chapters</li>
+          <li>🎥 Concept videos</li>
+          <li>🧠 Quizzes & practice sets</li>
+          <li>📄 Board exam prep material</li>
+        </ul>
+        <a href="/12/physics12" class="btn">View Resources</a>
+      </div>
+
+      <!-- English Box -->
+      <div class="box english" id="english-box" onclick="window.location.href='/12/english12'">
+        <div class="icon">📚</div>
+        <h2>Class 12 English</h2>
+        <p>Improve grammar, vocabulary, and comprehension through engaging lessons.</p>
+        <ul>
+          <li>📖 Chapter-wise notes</li>
+          <li>🎧 Poetry & prose analysis</li>
+          <li>📝 Writing practice</li>
+          <li>💡 Grammar exercises</li>
+        </ul>
+        <a href="/12/english12" class="btn">View Resources</a>
+      </div>
+    </div>
+  </div>
+</body>

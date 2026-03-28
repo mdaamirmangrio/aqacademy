@@ -1,0 +1,19 @@
+{
+	"folders": [
+		{
+			"path": "C:/Users/A Qayoom & M Amir/Downloads/AQ Academy website/AQ Academy website"
+		},
+		{
+			"path": "../.."
+		},
+		{
+			"path": "../../../MongoDBNew"
+		},
+		{
+			"path": "C:/Users/A Qayoom & M Amir/Desktop/airbnb_web"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "SMIT Task"
+	}
+}

@@ -1,0 +1,123 @@
+<% layout("layouts/boilerplate") %>
+    <style>
+        .logoutBtn {
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .logoutBtn a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .logoutBtn:hover {
+            background-color: darkred;
+        }
+        
+        .loginBtn {
+            background-color: green;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+
+    <body>
+        <section class="hero" id="home">
+            <h1>Welcome to AQ Academy</h1>
+            <p>Empowering students with excellence in education from grades 11 to 12. Join us in exploring the fascinating world of physics and english.</p>
+            <p>Sindh Board Curriculum</p>
+
+            <button class="enroll-btn">Get Started</button>
+            <% if (session.isAdmin) { %>
+                <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                    <button class="loginBtn">LogedIn Admin</button>
+                    <button class="logoutBtn"> <a href="/admin/logout">LogOut<a></button>
+                </div>
+                <% } %>
+        </section>
+
+        <section class="resources" id="resources">
+            <div class="section-title">
+                <h2>Complete Sindh Board Resources</h2>
+                <p>Access comprehensive study materials for Sindh Board Physics and English curriculum</p>
+            </div>
+            <div class="resources-grid">
+
+                <div class="resource-card" data-resource="videos" onclick="window.location.href='/11'">
+                    <div class="resource-content">
+                        <div class="resource-icon"><i class="fa-solid fa-lightbulb"></i> </div>
+                        <h3 class="resource-title">Class - 11</h3>
+                        <p class="resource-description">Find videos, notes, and quizzes for Physics and English (Sindh Board) — all to help you learn better and score higher.</p>
+                        <ul class="resource-features">
+                            <li>📘 Physics & English (Sindh Board)</li>
+                            <li>🎥 Videos</li>
+                            <li>📝 Notes</li>
+                            <li>Quizzes</li>
+                            <li> 🎯 Easy learning, better results</li>
+                        </ul>
+                        <button class="resource-btn" onclick="window.location.href='/11'">Explore Class-11 </button>
+                    </div>
+                </div>
+                <!-- Notes -->
+                <div class="resource-card" data-resource="notes" onclick="window.location.href='/12'">
+                    <div class="resource-content">
+                        <div class="resource-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <h3 class="resource-title">Class - 12</h3>
+                        <p class="resource-description">Detailed chapter notes, videos and study materials for physics and english classes.</p>
+                        <ul class="resource-features">
+                            <li>Chapter summaries</li>
+                            <li>📘 Physics & English (Sindh Board)</li>
+                            <li>🎥 Videos</li>
+                            <li>📝 Notes</li>
+                            <li>Quizzes</li>
+                            <li> 🎯 Easy learning, better results</li>
+                        </ul>
+                        <button class="resource-btn" onclick="window.location.href='/12'">Explore Class-12</button>
+                    </div>
+                </div>
+
+                <!-- Quizzes -->
+                <div class="resource-card" data-resource="quizzes" onclick="window.location.href='/quiz'">
+                    <div class="resource-content">
+                        <div class="resource-icon">✍️</div>
+                        <h3 class="resource-title">Interactive Quizzes</h3>
+                        <p class="resource-description">Test your knowledge with our comprehensive quiz bank.</p>
+                        <ul class="resource-features">
+                            <li>Topic-wise quizzes</li>
+                            <li>Board exam preparation</li>
+                            <li>Instant feedback</li>
+                            <li>Online Quiz</li>
+                            <li>Progress tracking</li>
+                        </ul>
+                        <button class="resource-btn" onclick="window.location.href='/quiz'">Start Quiz</button>
+                    </div>
+                </div>
+
+                <!-- Books -->
+                <div class="resource-card" data-resource="books">
+                    <div class="resource-content">
+                        <div class="resource-icon">📚</div>
+                        <h3 class="resource-title">Books</h3>
+                        <p class="resource-description">Access to Sindh Board prescribed textbooks and additional references.</p>
+                        <ul class="resource-features">
+                            <li>Official textbooks</li>
+                            <li>Supplementary materials</li>
+                            <li>Practice workbooks</li>
+                            <li>Digital access</li>
+                        </ul>
+                        <button class="resource-btn">Access Books</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        </div>
+        </section>

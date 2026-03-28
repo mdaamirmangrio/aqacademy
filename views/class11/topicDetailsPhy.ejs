@@ -1,0 +1,148 @@
+<% layout("layouts/boilerplate") %>
+
+<div class="topic-details-page">
+  <!-- Chapter and Topic Info -->
+  <div class="topic-header">
+    <h2 class="chapter-name">📘 Chapter <%= chapter.chapterNumber %> — <%= chapter.chapterName %></h2>
+    <h1 class="topic-title">Topic — <%= topic.title %></h1>
+  </div>
+
+  
+
+  <!-- Video Section -->
+  <div class="topic-video-container">
+    <iframe 
+      src="https://www.youtube.com/embed/<%= topic.videoIframe %>" 
+      title="<%= topic.title %> - Physics Class 11" 
+      frameborder="0"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <!-- Image Section -->
+  <div class="topic-image-container">
+    <img src="<%= topic.image %>" alt="Units and Dimensions" class="topic-image" />
+  </div>
+
+  
+  <!-- Description -->
+  <div class="topic-description">
+    <p>
+     <%= topic.description %>
+    </p>
+  </div>
+</div>
+
+<style>
+  .topic-details-page {
+    font-family: "Poppins", sans-serif;
+    background: #f6f8fb;
+    min-height: 100vh;
+    padding: 100px 20px 60px;
+    text-align: center;
+    color: #333;
+  }
+
+  /* Header Section */
+  .topic-header {
+    margin-bottom: 40px;
+    animation: fadeInDown 0.8s ease;
+  }
+
+  .chapter-name {
+    font-size: 1.3rem;
+    color: #007bff;
+    margin-bottom: 8px;
+  }
+
+  .topic-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #007bff, #00b4d8, #ff4081);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 300%;
+    animation: gradientMove 6s infinite alternate;
+  }
+
+  /* Image Section */
+  .topic-image-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+    animation: fadeIn 1.2s ease;
+  }
+
+  .topic-image {
+    width: 100%;
+    max-width: 700px;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.2);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .topic-image:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 28px rgba(0, 123, 255, 0.35);
+  }
+
+  /* Video Section */
+  .topic-video-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+    animation: fadeInUp 1s ease;
+  }
+
+  .topic-video-container iframe {
+    width: 100%;
+    max-width: 720px;
+    height: 405px;
+    border-radius: 16px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Description Section */
+  .topic-description {
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.7;
+    font-size: 1rem;
+    color: #444;
+    animation: fadeIn 1.2s ease;
+  }
+
+  .topic-description p {
+    margin-bottom: 15px;
+  }
+
+  /* Animations */
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes gradientMove {
+    from { background-position: 0% 50%; }
+    to { background-position: 100% 50%; }
+  }
+
+  @media (max-width: 600px) {
+    .topic-title {
+      font-size: 1.6rem;
+    }
+    .topic-video-container iframe {
+      height: 230px;
+    }
+  }
+</style>

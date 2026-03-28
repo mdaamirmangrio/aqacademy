@@ -1,0 +1,114 @@
+<% layout("layouts/boilerplate") %>
+
+<style>
+  .topic-edit-wrapper {
+    max-width: 680px;
+    margin: 70px auto;
+    padding: 40px 50px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15);
+    animation: slideUp 0.6s ease-in-out;
+  }
+
+  .topic-edit-wrapper h2 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: #182848;
+    margin-bottom: 25px;
+    background: linear-gradient(135deg, #4b6cb7, #182848);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .topic-field {
+    margin-bottom: 20px;
+  }
+
+  .topic-field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+  }
+
+  .topic-field input,
+  .topic-field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    transition: 0.3s;
+  }
+
+  .topic-field input:focus,
+  .topic-field textarea:focus {
+    border-color: #4b6cb7;
+    box-shadow: 0 0 6px rgba(75, 108, 183, 0.4);
+    outline: none;
+  }
+
+  textarea {
+    min-height: 100px;
+    resize: vertical;
+  }
+
+  .topic-update-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4b6cb7, #182848);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .topic-update-btn:hover {
+    background: linear-gradient(135deg, #182848, #4b6cb7);
+    transform: scale(1.03);
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<div class="topic-edit-wrapper">
+  <h2>Edit Topic</h2>
+
+  <form action="/11/physics11/<%= chapter._id %>/topic/<%= topic._id %>?_method=PUT" method="POST">
+    <div class="topic-field">
+      <label for="title">Topic Title</label>
+      <input type="text" id="title" name="title" value="<%= topic.title %>" required>
+    </div>
+
+    <div class="topic-field">
+      <label for="image">Image Link</label>
+      <input type="text" id="image" name="image" value="<%= topic.image %>">
+    </div>
+
+    <div class="topic-field">
+      <label for="videoIframe">Video Iframe Link</label>
+      <input type="text" id="videoIframe" name="videoIframe" value="<%= topic.videoIframe %>">
+    </div>
+
+    <div class="topic-field">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" required><%= topic.description %></textarea>
+    </div>
+
+    <button type="submit" class="topic-update-btn">💾 Update Topic</button>
+  </form>
+</div>

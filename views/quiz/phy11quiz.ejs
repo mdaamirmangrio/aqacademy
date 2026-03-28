@@ -1,0 +1,84 @@
+<% layout("layouts/boilerplate") %>
+
+<style>
+  .quiz-info-page {
+    max-width: 900px;
+    margin: 120px auto 60px;
+    padding: 30px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    animation: fadeIn 0.5s ease;
+    font-family: "Poppins", sans-serif;
+  }
+
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+  }
+
+  .quiz-text {
+    flex: 1;
+  }
+
+  .quiz-title {
+    font-size: 2rem;
+    font-weight: 700;
+    
+    background: linear-gradient(90deg, #007bff, #6a00f4);
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+  }
+
+  .quiz-desc {
+    font-size: 1rem;
+    color: #444;
+    line-height: 1.6;
+  }
+
+  .quiz-btn {
+    padding: 12px 26px;
+    border-radius: 8px;
+    border: none;
+    background: linear-gradient(90deg, #6a00f4, #c400ff);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .quiz-btn:hover {
+    transform: scale(1.05);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: translateY(0);}
+  }
+
+  @media (max-width: 600px) {
+    .quiz-title { font-size: 1.5rem; }
+  }
+</style>
+
+<div class="quiz-info-page">
+
+  <div class="quiz-header">
+    <div class="quiz-text">
+      <h1 class="quiz-title"> Quiz app</h1>
+      <p class="quiz-desc">
+        hi
+      </p>
+    </div>
+
+    <a href="/quiz//start" class="quiz-btn">Start Attempt →</a>
+  </div>
+
+</div>

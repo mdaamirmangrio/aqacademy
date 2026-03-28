@@ -1,0 +1,135 @@
+<% layout("layouts/boilerplate") %>
+
+<style>
+  /* Scoped to this page only */
+  .edit-chapter-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 3rem;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #f0f3ff, #ffffff);
+    min-height: 100vh;
+  }
+
+  .edit-chapter-box {
+    width: 100%;
+    max-width: 650px;
+    background: #ffffff;
+    padding: 35px 45px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    animation: fadeInUp 0.6s ease-in-out;
+  }
+
+  .edit-chapter-box h2 {
+    text-align: center;
+    color: #182848;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+  }
+
+  .edit-chapter-form .form-group {
+    margin-bottom: 20px;
+  }
+
+  .edit-chapter-form label {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+  }
+
+  .edit-chapter-form input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #d1d1d1;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    background-color: #fafbff;
+  }
+
+  .edit-chapter-form input:focus {
+    border-color: #4b6cb7;
+    box-shadow: 0 0 8px rgba(75, 108, 183, 0.35);
+    outline: none;
+  }
+
+  .edit-chapter-form button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4b6cb7, #182848);
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.25s ease, background 0.25s ease;
+  }
+
+  .edit-chapter-form button:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #182848, #4b6cb7);
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<div class="edit-chapter-page">
+  <div class="edit-chapter-box">
+    <h2>Edit Chapter</h2>
+
+    <form
+      class="edit-chapter-form"
+      action="/12/physics12/edit/<%= chapter._id %>?_method=PUT"
+      method="POST"
+    >
+      <div class="form-group">
+        <label for="chapterNumber">Chapter Number</label>
+        <input
+          type="number"
+          id="chapterNumber"
+          name="chapterNumber"
+          value="<%= chapter.chapterNumber %>"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="chapterName">Chapter Name</label>
+        <input
+          type="text"
+          id="chapterName"
+          name="chapterName"
+          value="<%= chapter.chapterName %>"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="noteslink">Notes Link</label>
+        <input
+          type="text"
+          id="noteslink"
+          name="noteslink"
+          value="<%= chapter.noteslink %>"
+        />
+      </div>
+
+      <button type="submit">💾 Update Chapter</button>
+    </form>
+  </div>
+</div>

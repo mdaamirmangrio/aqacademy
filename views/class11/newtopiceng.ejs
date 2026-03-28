@@ -1,0 +1,113 @@
+<% layout("layouts/boilerplate") %>
+
+<div class="add-topic-page">
+  <style>
+    .add-topic-page .topic-form-container {
+      max-width: 650px;
+      background: #ffffff;
+      margin: 100px auto;
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    .add-topic-page .topic-form-container h2 {
+      text-align: center;
+      color: #4b6cb7;
+      margin-bottom: 25px;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .add-topic-page .form-group {
+      margin-bottom: 18px;
+    }
+
+    .add-topic-page label {
+      display: block;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 8px;
+    }
+
+    .add-topic-page input,
+    .add-topic-page textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    .add-topic-page input:focus,
+    .add-topic-page textarea:focus {
+      border-color: #4b6cb7;
+      box-shadow: 0 0 6px rgba(75, 108, 183, 0.4);
+      outline: none;
+    }
+
+    .add-topic-page textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .add-topic-page button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #4b6cb7, #182848);
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .add-topic-page button:hover {
+      background: linear-gradient(135deg, #182848, #4b6cb7);
+      transform: scale(1.03);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+
+  <div class="topic-form-container">
+    <h2>English 11</h2>
+    <h2>Add New Topic</h2>
+
+    <form action="/admin/eng11/topics/<%=chapterId %>" method="POST">
+      <div class="form-group">
+        <label for="title">Topic Title</label>
+        <input type="text" id="title" name="title" placeholder="Enter topic title" required />
+      </div>
+
+      <div class="form-group">
+        <label for="image">Image Link</label>
+        <input type="text" id="image" name="image" placeholder="Enter image URL" required />
+      </div>
+
+      <div class="form-group">
+        <label for="videoIframe">Video Iframe Link</label>
+        <input type="text" id="videoIframe" name="videoIframe" placeholder="Enter YouTube iframe link" required />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" placeholder="Enter topic description..." required></textarea>
+      </div>
+
+      <button type="submit">Add Topic</button>
+    </form>
+  </div>
+</div>

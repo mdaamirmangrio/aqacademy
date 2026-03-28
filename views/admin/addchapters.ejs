@@ -1,0 +1,160 @@
+<% layout("layouts/boilerplate") %>
+
+<style>
+  .add-chapter-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 120px;
+    background: #f5f7fb;
+    font-family: "Poppins", sans-serif;
+  }
+
+  .add-chapter-container {
+    background: #fff;
+    padding: 40px 35px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+  }
+
+  .add-chapter-container h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #007bff, #00b4d8, #ff4081);
+    background-size: 200%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientMove 4s ease-in-out infinite alternate;
+    margin-bottom: 30px;
+  }
+
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  label {
+    text-align: left;
+    font-weight: 600;
+    color: #333;
+    font-size: 0.95rem;
+  }
+
+  input {
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+  }
+
+  input:focus {
+    border-color: #007bff;
+  }
+
+  button {
+    margin-top: 10px;
+    padding: 12px 0;
+    font-size: 1rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: linear-gradient(90deg, #007bff, #00b4d8);
+    color: #fff;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+</style>
+
+<div class="add-chapter-page">
+  <div class="add-chapter-container">
+    <h2>➕ Add New Chapter — Class 11 Physics</h2>
+    <form action="/admin/physics11/chapter/add" method="POST">
+      <label for="chapterName">Chapter Name</label>
+      <input type="text" id="chapterName" name="chapterName" placeholder="e.g., Motion and Force" required>
+
+      <label for="chapterNumber">Chapter Number</label>
+      <input type="number" id="chapterNumber" name="chapterNumber" placeholder="e.g., 3" required>
+
+      <label for="noteslink">Notes Link (Optional)</label>
+      <input type="url" id="noteslink" name="noteslink" placeholder="e.g., https://drive.google.com/...">
+
+      <button type="submit">✅ Add Chapter</button>
+    </form>
+  </div>
+</div>
+
+<!-- english 12 -->
+ <div class="add-chapter-page">
+  <div class="add-chapter-container">
+    <h2>➕ Add New Chapter — Class 11 English</h2>
+    <form action="/admin/english11/chapter/add" method="POST">
+      <label for="chapterName">Chapter Name</label>
+      <input type="text" id="chapterName" name="chapterName" placeholder="e.g., Motion and Force" required>
+
+      <label for="chapterNumber">Chapter Number</label>
+      <input type="number" id="chapterNumber" name="chapterNumber" placeholder="e.g., 3" required>
+
+      <label for="noteslink">Notes Link (Optional)</label>
+      <input type="url" id="noteslink" name="noteslink" placeholder="e.g., https://drive.google.com/...">
+
+      <button type="submit">✅ Add Chapter</button>
+    </form>
+  </div>
+</div>
+
+<!-- class 12 physics -->
+ <div class="add-chapter-page">
+  <div class="add-chapter-container">
+    <h2>➕ Add New Chapter — Class 12 Physics</h2>
+    <form action="/admin/physics12/chapter/add" method="POST">
+      <label for="chapterName">Chapter Name</label>
+      <input type="text" id="chapterName" name="chapterName" placeholder="e.g., Motion and Force" required>
+
+      <label for="chapterNumber">Chapter Number</label>
+      <input type="number" id="chapterNumber" name="chapterNumber" placeholder="e.g., 3" required>
+
+      <label for="noteslink">Notes Link (Optional)</label>
+      <input type="url" id="noteslink" name="noteslink" placeholder="e.g., https://drive.google.com/...">
+
+      <button type="submit">✅ Add Chapter</button>
+    </form>
+  </div>
+</div>
+
+<!-- english 12 -->
+ <div class="add-chapter-page">
+  <div class="add-chapter-container">
+    <h2>➕ Add New Chapter — Class 12 English</h2>
+    <form action="/admin/english12/chapter/add" method="POST">
+      <label for="chapterName">Chapter Name</label>
+      <input type="text" id="chapterName" name="chapterName" placeholder="e.g., Motion and Force" required>
+
+      <label for="chapterNumber">Chapter Number</label>
+      <input type="number" id="chapterNumber" name="chapterNumber" placeholder="e.g., 3" required>
+
+      <label for="noteslink">Notes Link (Optional)</label>
+      <input type="url" id="noteslink" name="noteslink" placeholder="e.g., https://drive.google.com/...">
+
+      <button type="submit">✅ Add Chapter</button>
+    </form>
+  </div>
+</div>

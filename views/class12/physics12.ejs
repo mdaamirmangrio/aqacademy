@@ -1,0 +1,160 @@
+<% layout("layouts/boilerplate") %>
+
+
+<style>
+  .physics11-page {
+    font-family: "Poppins", sans-serif;
+    background: #f6f8fb;
+    min-height: 100vh;
+    padding: 100px 20px 60px; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ===== Heading ===== */
+  .physics11-heading {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    color: #1a1a1a;
+    margin-bottom: 50px;
+    background: linear-gradient(90deg, #007bff, #00b4d8, #ff4081);
+    background-size: 300%;
+    background-clip: text;
+  -webkit-text-fill-color: transparent;
+    animation: textMove 6s infinite alternate;
+  }
+
+  @keyframes textMove {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+  }
+
+  /* ===== Container ===== */
+  .chapter-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    width: 100%;
+    max-width: 1000px;
+  }
+
+  /* ===== Chapter Card ===== */
+  .chapter-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  .chapter-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0, 123, 255, 0.2);
+  }
+
+  .chapter-card h3 {
+    font-size: 1.3rem;
+    color: #222;
+    margin-bottom: 15px;
+  }
+
+  .chapter-card p {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 20px;
+  }
+
+  /* ===== Buttons ===== */
+  .btn {
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 25px;
+    font-weight: 500;
+    margin-bottom: 1.2em;
+    text-decoration: none;
+    color: #fff;
+    transition: all 0.3s ease;
+  }
+
+  .btn-explore {
+    background: linear-gradient(90deg, #00b4d8, #007bff);
+    margin-right: 8px;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-download {
+    background: linear-gradient(90deg, #ff4081, #ff9800);
+    padding: 10px 15px;
+    
+  }
+
+  .btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  @media (max-width: 600px) {
+    .physics11-heading {
+      font-size: 1.8rem;
+      margin-bottom: 30px;
+    }
+    .chapter-card {
+      padding: 20px;
+    }
+  }
+
+  .add_btn {
+background-color: #007bff;
+color:white;
+border: none;
+padding: 10px;
+border-radius: 6px;
+  }
+  .add_btn a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+  }
+   .edit_UpdateBtn {
+    display: flex;
+    justify-content: center;
+  }
+</style>
+
+    
+<div class="physics11-page">
+  <% if (session.isAdmin) { %>
+  <div class="admin-actions">
+      <button class="add_btn"><a href="/admin/addchapters">Add Chapters</a></button>
+    </div>
+    <% } %>
+ 
+  <h1 class="physics11-heading">📘 Class 12 Physics — Sindh Board</h1>
+
+  <div class="chapter-container">
+   <% for(const chapter of physics12) { %>
+    <div class="chapter-card">
+      <h3>Chapter <%= chapter.chapterNumber %> — <%= chapter.chapterName %></h3>
+       <form action="physics12/topics/<%= chapter._id %>"  method="get">
+      <button type="submit" class="btn btn-explore">🔍 Explore Chapter</button>
+      </form>
+      <a href="<%= chapter.noteslink %>" class="btn btn-download">⬇️ Download Notes</a>
+
+      <% if (session.isAdmin) { %>
+      <div class="edit_UpdateBtn"> 
+       <form action="/physics12/delete/<%= chapter._id %>"  method="get">
+      <button type="submit" class="btn btn-explore">🗑️ Delete Chapter</button>
+      </form>
+ <form action="/12/physics12/edit/<%= chapter._id %>" method="get">
+        <button type="submit" class="btn btn-explore">✏️ Edit Chapter</button>
+      </form>
+    </div>
+    <% } %>
+    </div>
+   <% } %>  
+  </div>
+</div>
